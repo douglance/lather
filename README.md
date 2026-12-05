@@ -13,7 +13,7 @@ lather --help
 
 ## Set up a worktree
 
-Use Rust 1.88 or later to install Lather. Run it on Linux with Git. Register only trusted worktrees because checks can execute repository code, including build scripts and tests. Start from a clean, committed worktree.
+Use Rust 1.88 or later to install Lather. Run it on Linux or macOS with Git. Register only trusted worktrees because checks can execute repository code, including build scripts and tests. Start from a clean, committed worktree.
 
 - **Rust.** Install Cargo, Clippy, and rustfmt. Commit `Cargo.lock` and cache dependencies for offline use. Lather checks compiler and lint diagnostics, dependency boundaries, and workspace targets. It scores production debt such as unchecked exits and oversized functions.
 - **TypeScript or JavaScript.** Use Node 24, a committed `package-lock.json`, and a root `tsconfig.json`. Install TypeScript, ESLint, and Prettier via `npm ci`. JavaScript-only projects need effective `checkJs`. Lather measures effective strictness, dependency cycles, escape hatches and JSX rules.
@@ -63,7 +63,7 @@ lather verify example --worktree dev --baseline "$BASELINE_ID" \
   --against "$TIP" --commit "$(git rev-parse HEAD)"
 ```
 
-A scoring baseline fixes the scoring denominator. Lather accepts a commit when the score improves, all gates pass, and tests and scored signals hold up. A failing baseline starts a repair cycle. Once all gates pass, create a new baseline to begin scoring.
+Measure and verify on the same operating system. A scoring baseline fixes the scoring denominator. Lather accepts a commit when the score improves, all gates pass, and tests and scored signals hold up. A failing baseline starts a repair cycle. Once all gates pass, create a new baseline to begin scoring.
 
 ### Rust unsafe-code policy
 

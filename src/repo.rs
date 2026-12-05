@@ -61,10 +61,10 @@ pub fn valid_id(value: &str) -> bool {
 
 impl Repo {
     pub fn resolve(config: &Path, repo: &str, worktree: &str) -> Result<Self> {
-        if !cfg!(target_os = "linux") {
+        if !cfg!(any(target_os = "linux", target_os = "macos")) {
             return Err(Error::new(
                 "EXECUTION_ENVIRONMENT_DENIED",
-                "Run repository checks on a Linux host",
+                "Run repository checks on Linux or macOS",
             ));
         }
         if !valid_id(repo) || !valid_id(worktree) {
