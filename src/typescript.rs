@@ -19,6 +19,13 @@ const PRETTIER: &str = "node_modules/prettier/bin/prettier.cjs";
 pub fn environment(repo: &Repo) -> String {
     let mut hash = Sha256::new();
     hash.update(b"typescript-hygiene-catalog-v3\0");
+    // Preserve existing Linux snapshots while distinguishing native macOS runs.
+    #[cfg(target_os = "macos")]
+    {
+        hash.update(b"macos\0");
+        hash.update(std::env::consts::ARCH.as_bytes());
+        hash.update([0]);
+    }
     for args in [
         &["--version"][..],
         &[TSC, "--version"][..],
